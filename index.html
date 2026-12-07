@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAOS PROTOCOL</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section id="menu" class="panel menu-panel">
+      <div class="eyebrow">ARCADE SURVIVAL / RULE MUTATION SYSTEM</div>
+      <h1>CHAOS PROTOCOL</h1>
+      <p class="tagline">You control the game. The game controls everything else.</p>
+      <p class="subtagline">Master the controls. Survive the mutations. Expect nothing.</p>
+
+      <div class="actions">
+        <button id="startButton" class="primary-button">INITIATE PROTOCOL</button>
+        <button id="howButton" class="secondary-button">HOW TO PLAY</button>
+      </div>
+
+      <div class="stats-row">
+        <div>
+          <span>BEST SCORE</span>
+          <strong id="bestScore">000000</strong>
+        </div>
+        <div>
+          <span>BEST TIME</span>
+          <strong id="bestTime">0.0s</strong>
+        </div>
+        <div>
+          <span>LAST MUTATION</span>
+          <strong id="lastMutation">NONE</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="howToPlay" class="panel help-panel hidden">
+      <h2>HOW TO PLAY</h2>
+      <p>
+        Move the cyan core with WASD, arrow keys, or click inside the arena.
+        Avoid red hazards and survive until the protocol ends.
+      </p>
+      <ul>
+        <li><strong>Integrity:</strong> You have 3 hits.</li>
+        <li><strong>Score:</strong> Earn points for survival and cleared mutations.</li>
+        <li><strong>Mutations:</strong> The game changes controls, physics or vision during play.</li>
+        <li><strong>Pause:</strong> Press P or Escape.</li>
+      </ul>
+      <button id="closeHowButton" class="secondary-button">BACK</button>
+    </section>
+
+    <section id="gameWrap" class="game-wrap hidden">
+      <div class="hud">
+        <div>
+          <span>TIME</span>
+          <strong id="timer">60.0</strong>
+        </div>
+        <div>
+          <span>SCORE</span>
+          <strong id="score">000000</strong>
+        </div>
+        <div>
+          <span>INTEGRITY</span>
+          <strong id="integrity">3</strong>
+        </div>
+        <div>
+          <span>MUTATION</span>
+          <strong id="mutationLabel">STABLE</strong>
+        </div>
+        <button id="pauseButton" class="hud-button">PAUSE</button>
+      </div>
+
+      <canvas id="gameCanvas" width="960" height="720" aria-label="CHAOS PROTOCOL game canvas"></canvas>
+
+      <div id="mutationWarning" class="mutation-warning hidden">
+        <span>MUTATION DETECTED</span>
+        <strong id="warningName">UNKNOWN</strong>
+        <em id="warningDescription">Rules are changing.</em>
+      </div>
+    </section>
+
+    <section id="results" class="panel results-panel hidden">
+      <div class="eyebrow" id="resultEyebrow">PROTOCOL TERMINATED</div>
+      <h2 id="resultTitle">RUN COMPLETE</h2>
+
+      <div class="result-grid">
+        <div>
+          <span>FINAL SCORE</span>
+          <strong id="finalScore">000000</strong>
+        </div>
+        <div>
+          <span>SURVIVED</span>
+          <strong id="finalTime">0.0s</strong>
+        </div>
+        <div>
+          <span>MUTATIONS CLEARED</span>
+          <strong id="finalMutations">0</strong>
+        </div>
+        <div>
+          <span>COLLISIONS</span>
+          <strong id="finalCollisions">0</strong>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="retryButton" class="primary-button">RETRY</button>
+        <button id="menuButton" class="secondary-button">MAIN MENU</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
